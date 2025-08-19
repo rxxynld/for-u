@@ -1,0 +1,325 @@
+/* Import font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap');
+/* Import Remix Icon */
+@import url('https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css');
+
+/* --- GLOBAL STYLES --- */
+:root {
+    --primary-color: #ff69b4; /* Hot Pink */
+    --secondary-color: #ffc0cb; /* Pink Pastel */
+    --bg-color-light: #fce4ec; /* Light Pink */
+    --text-color-dark: #4a4a4a;
+    --text-color-light: #777;
+    --card-bg: #fff;
+    --font-poppins: 'Poppins', sans-serif;
+    --font-cute: 'Pacifico', cursive;
+}
+
+body {
+    background-color: var(--bg-color-light);
+    font-family: var(--font-poppins);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-color-dark);
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M50 0 L100 50 L50 100 L0 50 Z" fill="%23ffc0cb" stroke="none" opacity="0.1" /%3E%3C/svg%3E');
+    background-size: 50px 50px;
+    z-index: -1;
+    animation: background-move 100s linear infinite;
+}
+
+@keyframes background-move {
+    from { background-position: 0 0; }
+    to { background-position: 100% 100%; }
+}
+
+.card-container {
+    width: 100%;
+    /* Mengatur ukuran maksimum yang lebih kecil dan responsif */
+    max-width: 380px; 
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    /* Mengurangi padding untuk membuatnya lebih ringkas */
+    padding: 25px; 
+    text-align: center;
+    /* Mengatur tinggi minimum yang lebih kecil dan responsif */
+    min-height: 550px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid var(--secondary-color);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px; 
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.card-header .close-icon {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.card-header .close-icon:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.card-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-title {
+    font-family: var(--font-cute);
+    color: var(--primary-color);
+    /* Mengurangi ukuran font agar muat di dalam kartu yang lebih kecil */
+    font-size: 2.8rem; 
+    font-weight: 400;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+}
+
+.card-media {
+    width: 180px; 
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.card-text {
+    color: var(--text-color-dark);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.highlight {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.btn {
+    background-color: var(--primary-color);
+    border: none;
+    color: var(--card-bg);
+    padding: 12px 35px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-top: 25px;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+}
+
+.btn:hover {
+    background-color: #ff8cbf;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+}
+
+.made-with {
+    font-size: 0.8rem;
+    color: #b0b0b0;
+    margin-top: 20px;
+}
+
+/* --- Halaman Kedua (A Reminder) --- */
+.reminder-content {
+    justify-content: flex-start;
+    padding-top: 20px;
+}
+
+.reminder-layout {
+    display: flex;
+    gap: 15px; 
+    text-align: left;
+    align-items: flex-start;
+}
+
+.heart-icon {
+    font-size: 2.5rem; 
+    color: var(--primary-color);
+    transform: rotate(-15deg);
+    opacity: 0.8;
+    animation: beat 1.5s infinite ease-in-out;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1) rotate(-15deg); }
+    50% { transform: scale(1.1) rotate(-15deg); }
+}
+
+.small-text {
+    font-size: 0.95rem; 
+    line-height: 1.6;
+}
+
+.divider {
+    color: var(--secondary-color);
+    font-size: 1rem;
+    margin-top: 25px;
+    opacity: 0.7;
+    animation: pulse-hearts 3s infinite;
+}
+
+@keyframes pulse-hearts {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.divider span {
+    margin: 0 3px;
+    font-size: 1.2rem;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px; 
+    margin-top: 25px;
+}
+
+.icon-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.8rem;
+    background-color: var(--secondary-color);
+    border: none;
+    color: var(--primary-color);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    transform: scale(1.1) translateY(-3px);
+}
+
+/* --- Halaman Ketiga (Valentine) --- */
+.valentine-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.valentine-text-area {
+    margin-top: 15px;
+}
+
+.valentine-text-area p {
+    line-height: 1.7;
+    color: var(--text-color-dark);
+    font-size: 1rem;
+}
+
+.valentine-image {
+    width: auto;
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    animation: pop-in 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+@keyframes pop-in {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- MEDIA QUERIES (untuk layar kecil) --- */
+@media (max-width: 500px) {
+    .card-container {
+        /* Mengatur agar kartu menggunakan sebagian besar lebar layar */
+        max-width: 90vw;
+        padding: 10px; 
+    }
+
+    .card {
+        padding: 20px; 
+        /* Mengatur tinggi minimal agar muat di layar tanpa terpotong */
+        min-height: 85vh; 
+    }
+
+    .card-title {
+        font-size: 2.2rem; 
+    }
+
+    .card-media {
+        width: 150px; 
+    }
+
+    .card-text {
+        font-size: 0.9rem;
+    }
+
+    .small-text {
+        font-size: 0.9rem;
+    }
+
+    .valentine-image {
+        /* Mengurangi ukuran gambar agar tidak terlalu besar */
+        max-width: 120px; 
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    .icon-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
